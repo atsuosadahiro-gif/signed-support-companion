@@ -1,0 +1,3 @@
+k=4  lower=27.431985  upper=27.471986  depths=(12, 18)
+k=5  lower=27.473020  upper=27.477021  depths=(15, 21)
+k=6  lower=27.477123  upper=27.477524  depths=(18, 28)

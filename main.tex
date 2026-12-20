@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143F58}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}One-sided support sensitivity}\fancyhead[R]{\small Preprint\enspace / \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\D}{\Delta}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\section[#1]{\color{ink}#1}}
+\allowdisplaybreaks
+\hypersetup{pdftitle={Linear and quadratic costs of moving the negative support of a signed measure},pdfauthor={Atsuo Sadahiro}}
+\begin{document}
+\begin{center}
+{\small\color{ink} Approximation theory \quad / \quad Moment problems}\\[10pt]
+{\LARGE\bfseries\color{ink} Linear and quadratic costs of moving\\[4pt] the negative support of a signed measure}\\[9pt]
+{\large Atsuo Sadahiro}
+\end{center}
+\begin{abstract}
+Fix all algebraic moments through degree $d$ on an interval. How much extra total variation is required to move the right endpoint of the negative support of a total variation minimizer to the left by at least $s$? When the minimum exceeds the absolute net mass and the endpoint can move, we prove that the excess is asymptotic to $Ks$ or $Ks^2$, with $0<K<\infty$. A sign test on a finite set of contacts decides the exponent. It allows unused contacts and flat extrema. The quadratic construction may split an atom over a distance of order $\sqrt{s}$. In a sixth-degree example with a quartic contact, matching primal and dual expansions give $K=1360-544\sqrt6$ in the stated coordinate.
+\end{abstract}
+\head{The question and the two rates}
+Let $I=[l,r]$, $l<r$, and $f(u)=(1,u,\ldots,u^d)^T$. Fix $x\in\R^{d+1}$. Among finite real signed Borel measures with $\int f\,\dd\mu=x$, write
+\[
+ V_t=\inf\{\|\mu\|_{\TV}:\supp\mu^-\subseteq[l,t]\},\qquad V=V_r.
+\]
+Here $\mu^-$ is the negative Jordan part. Assume $V>|x_0|$. There is a unique unrestricted minimizer $\mu_*$ (Section~2). Put $b=\max\supp\mu_*^-$ and assume $b>l$. Define
+\[
+ \D(s)=V_{b-s}-V,\qquad t_\eta=\inf\{t\in I:V_t\le(1+\eta)V\}.
+\]
+The positive part may use the whole interval throughout. We take $d\ge1$ and $0\le s<b-l$. The mass $x_0$ is fixed, so $\D(s)$ is twice the least increase in negative mass. The budget parameter $\eta\ge0$ measures relative excess variation at fixed moments.
+\begin{theorem}\label{main}
+For each fixed $x$ as above there exist $j\in\{1,2\}$ and $K\in(0,\infty)$ with
+\[
+ \D(s)\sim Ks^j,\qquad b-t_\eta\sim(V/K)^{1/j}\eta^{1/j}
+\]
+as $s,\eta$ decrease separately to zero. The rule in Section~3 determines $j$ from any unrestricted dual certificate.
+\end{theorem}
+For example, on $[0,1]$ take the first three moments (orders $0,1,2$) of $\delta_e-\delta_{1/2}$. For $e=0$ the exponent $j$ is one, whereas for $e=1$ it is two. Reflecting the measure interchanges the cases but retains the direction of the imposed cut. Section~6 gives exact formulas.
+
+Two distinct tasks enter the proof. First, even a flat contact must incur at least quadratic cost, since the other contacts can be suppressed by an observable polynomial. Second, either a dual tilt gives a linear lower bound or a positive combination of feasible changes cancels the first-order moment error. The latter combination can involve atoms absent from the original support.
+
+The constants depend on the data. The theorem concerns a single fixed vector of full moments. It gives no uniform expansion under changes to $x$.
+\newpage
+\head{Duality and a lower bound at flat contacts}
+For $t>l$, the unit budget moment set is the convex hull of $f(I)$ and $-f([l,t])$. Indeed, a positive and a negative measure with combined mass at most one give a barycenter, since the hull contains zero. Conversely, taking Jordan parts after forming a finite combination can only decrease the masses. The hull is compact and contains zero in its interior by interpolation on $[l,t]$. The minimum is attained. Writing $\ell_x(q)$ for the coefficient pairing with $x$, separation gives
+\[
+ V_t=\max_{\deg q\le d}\{\ell_x(q):q\le1\text{ on }I,\ q\ge-1\text{ on }[l,t]\}.
+\]
+Choose an unrestricted maximizer $p$ at $t=r$. It is nonconstant since $V>|x_0|$. Every minimizing measure is supported on $Z=\{z\in I:|p(z)|=1\}$ with signs $p(z)$. This follows by integrating $1-p$ against the positive part and $1+p$ against the negative part. Interior contacts are zeros of $p'$, so $|Z|\le d+1$. Vandermonde independence gives uniqueness. Write
+$\mu_*=\sum_{a\in S}w_a\delta_a$, with $S\subseteq Z$, all $w_a\ne0$, and $\sigma_a=\operatorname{sign}w_a$.
+
+\begin{lemma}\label{bound}
+For small positive $s$, $c s^2\le\D(s)\le C s$ for positive constants $c,C$.
+\end{lemma}
+\begin{proof}
+Move the atom at $b$ to $b-s$. Correct the $O(s)$ moment errors by interpolation at $d+1$ fixed distinct points in $[l,(l+b)/2]$. The inverse matrix is fixed, so the correction costs $O(s)$. For minimizers $\mu_s$ at $b-s$, the two Jordan parts converge separately in the weak star topology to those of $\mu_*$. Indeed, subsequential limits have combined mass $V$ and difference representing $x$. Any cancellation would contradict minimality, and uniqueness identifies the limits. Thus each fixed relative neighborhood of $b$ contains at least $|w_b|/2$ negative mass for small $s$.
+
+For $z\in Z$ let $e_z$ be the order of vanishing of $1-p(z)p$ at $z$. Use
+\[
+ \D(s)=\int(1-p)\,\dd\mu_s^++\int(1+p)\,\dd\mu_s^- .
+\]
+If $e_b\le2$, the second integrand dominates $c_0(b-u)^2$ just left of $b$, proving the claim. Otherwise put
+\[
+ H(u)=\pm(u-b)\prod_{z\in Z\setminus\{b\}}(u-z)^{\lceil e_z/2\rceil}.
+\]
+Since $\sum(e_z-1)\le d-1$, the two possible simple endpoint contacts add at most two degrees and the factor at $b$ saves at least one. Thus $\deg H\le d$. Choose the sign so $H(u)\ge c_1(b-u)$ just left of $b$ in a small fixed neighborhood $B$. Then $H^2\le C_1(1-p)$ on $I$ and $H^2\le C_1(1+p)$ off $B$, by the vanishing orders. Since $\ell_x(H)=0$, Cauchy--Schwarz gives
+\[
+ c_1s|w_b|/2\le\int_B H\,\dd\mu_s^-=
+ \int H\,\dd\mu_s^+-\int_{I\setminus B} H\,\dd\mu_s^-
+ \le\sqrt{C_1 V_{b-s}\D(s)} .
+\]
+This proves the lower bound.
+\end{proof}
+\newpage
+\head{A finite test for the exponent}
+If $p'(b)<0$, then $j=1$ by the proof of Lemma~\ref{bound}, using the first power of $b-u$. The inequality $p'(b)\le0$ follows from $p(b)=-1$ and the left neighborhood of $b$. Suppose henceforth that $p'(b)=0$. Let $S^\circ=S\cap(l,r)$ and define
+\[
+ G(u)=\prod_{a\in S}(u-a)\prod_{a\in S^\circ\setminus\{b\}}(u-a),
+ \qquad M=\deg G .
+\]
+Let $\nu_l=1$ and $\nu_r=-1$. Make one row for each eligible point in the following table. All $\gamma_z$ are nonzero.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Point $z$ & Column $C_z$ & Scalar $\gamma_z$\\
+\midrule
+$b$ & $f'(b)$ & $G'(b)$\\
+$z\in Z\setminus S$, $(p(z)=1\ \text{or}\ z<b)$\quad & $p(z)f(z)$ & $p(z)G(z)$\\
+$z\in S\cap\{l,r\}$, $z\ne b$, $p'(z)=0$ & $\sigma_z\nu_z f'(z)$ & $\sigma_z\nu_z G'(z)$\\
+$z\in S^\circ\setminus\{b\}$, $p''(z)=0$ & $\sigma_z f''(z)$ & $\sigma_z G''(z)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Unused negative contacts to the right of $b$ are excluded because no negative mass may be added there. The row at $b$ takes precedence even if $b=r$. The other derivative rows apply only at occupied sites. Let $L$ count the sign changes of $\gamma_z$ in increasing order of $z$.
+\begin{theorem}\label{test}
+In the stationary case $p'(b)=0$ the rule is
+\[
+ \boxed{\quad d\ge M+L\ \Longrightarrow\ j=1,\qquad
+ d<M+L\ \Longrightarrow\ j=2.\quad}
+\]
+\end{theorem}
+\noindent For strict contacts only at the atoms, all nondegenerate in the sense of nonzero interior curvature and nonzero endpoint slope, $L=0$ and $M=|S|+|S^\circ|-1$ when $b$ is interior.
+
+\subsection*{The separating polynomial when $d\ge M+L$}
+Place one simple root between every consecutive pair of points where the signs differ. The resulting polynomial $R$ of degree $L$ can be oriented so that $\gamma_z R(z)<0$ at every listed point. Set $H=GR$. For all sufficiently small fixed $\epsilon>0$, $q=p+\epsilon H$ is feasible for $V_b$ and $\ell_x(q)=V$.
+
+Indeed, $H$ vanishes on $S$ and $H'(b)<0$, giving the desired lower inequality just left of $b$. At unused active contacts it points strictly inside the constraint. At occupied endpoints other than $b$ it preserves a strict inward slope or supplies one. At other occupied interior points it vanishes to order at least two. It preserves a strict extremum of nonzero curvature or supplies a strictly inward quadratic perturbation at a flat extremum. These local statements hold on fixed sufficiently small neighborhoods by Taylor expansion. On the remaining compact sets each active-side inequality has strict slack before perturbation.
+
+Now $1+q(u)\ge c_2(b-u)$ just left of $b$. As in Lemma~\ref{bound}, integration against $\mu_s^-$ gives $\D(s)\ge c_3s$. Thus $\D(s)=\Theta(s)$.
+\newpage
+\head{Cancellation by moving and splitting atoms}
+Suppose $d<M+L$. Let $U$ be the span of $f(a)$ for $a\in S$ and $f'(a)$ for $a\in S^\circ\setminus\{b\}$. Under coefficient pairing, $U^\perp$ consists of multiples $GR$ of degree at most $d$. We claim that
+\begin{equation}\label{balance}
+ |w_b|C_b+\sum_{z\ne b}\lambda_z C_z\in U,\qquad\lambda_z\ge0 .
+\end{equation}
+If $d<M$, $U$ is the full space. Otherwise put $m=d-M<L$. Each column acts on $GR$ by $\gamma_z R(z)$. Choose $m+2$ consecutive runs of equal signs including the run of $b$. Choose one point per run, using $b$ for its run. At the ordered points $z_i$ so chosen,
+\[
+ \beta_i=\frac1{\prod_{k\ne i}(z_i-z_k)},\qquad
+ \sum_{i=0}^{m+1}\beta_i R(z_i)=0\quad(\deg R\le m)
+\]
+by the coefficient of degree $m+1$ in Lagrange interpolation. To see why the table suffices, observe that at a simple root of $G$ the first derivative of $GR$ equals $G'R$, and at a double root its second derivative equals $G''R$. Both signs alternate, so a common multiple of $\beta_i/\gamma_{z_i}$ gives positive coefficients, normalized to $|w_b|$ at $b$. Set other coefficients to zero. This proves \eqref{balance}.
+
+Cancel the left side by adding $\sum h_a f(a)+\sum y_a f'(a)$ in $U$. Change weights to $w_a+s h_a$, move $b$ to $b-s$, and move each free interior atom by $s y_a/w_a$. Implement the remaining columns as follows.
+\renewcommand{\labelitemi}{$\bullet$}\begin{itemize}
+\item At unused listed contacts add mass $s\lambda_z$ with sign $p(z)$.
+\item Move a listed occupied endpoint inward by $s\lambda_z/|w_z|$.
+\item At a listed occupied flat interior point split the updated weight equally about its updated center, at offsets $\pm\sqrt{2s\lambda_z/|w_z|}$.
+\end{itemize}
+The last operation contributes $s\lambda_z\sigma_z f''(z)$ to first order. Odd offset powers cancel, and fourth and higher even powers cost $O(s^2)$ in the moments. The center shift and weight update affect this contribution only by $O(s^2)$. Distinct original centers have fixed positive separation. The split stays inside the interval, and the weights keep their original signs for small $s$. All negative atoms except the displaced one stay strictly to the left of the cut. The displacement of $b$ gives $-sw_b f'(b)=s|w_b|C_b$ to first order.
+
+The moments now differ from $x$ by $O(s^2)$. Pairing the column balance with $p$ gives $\sum \sigma_a h_a+\sum_{z\notin S}\lambda_z=0$, since the motion and splitting columns pair to zero. Thus the combined absolute weight has no linear increase. The fixed interpolation correction of Lemma~\ref{bound} costs $O(s^2)$, proving $\D(s)=\Theta(s^2)$.
+
+\newpage
+\head{The asymptotic coefficient}
+\subsection*{Existence and inversion}
+We have obtained $c s^j\le\D(s)\le C s^j$ for small $s>0$, with $j$ given by Section~3. For budget $B\ge0$ and $t=b-s$, feasibility is membership of $x$ in the convex hull from Section~2 scaled by $B$. By Carath\'eodory's theorem $d+2$ points suffice. The sign of each point is a finite choice, and the weight, location and moment conditions are polynomial inequalities and equalities. Feasibility at $B$ and infeasibility for every smaller nonnegative budget define the graph of $V_{b-s}$. Quantifier elimination \cite[Theorem 2.6]{coste} thus makes this graph semialgebraic.
+
+The ratio $\D(s)/s^j$ has a limit. Otherwise choose a level strictly between its lower and upper limits. The two disjoint sets of positive arguments where the ratio lies strictly above and strictly below this level would both accumulate at zero. Each is a finite union of intervals and points and hence would contain a right neighborhood of zero. This is impossible. The bounds give $0<K<\infty$ for the limit.
+
+Since $\D$ is nondecreasing, its local positive lower bound rules out any fixed larger displacement as $\eta\downarrow0$. For $0<\epsilon<K$ and sufficiently small $\eta>0$, comparison with $(K\pm\epsilon)s^j$ gives
+\[
+ \left(\frac{V\eta}{K+\epsilon}\right)^{1/j}
+ \le b-t_\eta \le
+ \left(\frac{V\eta}{K-\epsilon}\right)^{1/j}.
+\]
+This proves Theorems~\ref{main} and~\ref{test}. In particular the decision is the same for all choices of $p$.
+
+\subsection*{A formula for the first-order term}
+Let $\mathcal Q_b$ denote the maximizers of the dual problem at $t=b$. They need satisfy the lower constraint only on $[l,b]$. Each has value $-1$ at $b$ by equality on the original atoms. We claim that
+\[
+ \lim_{s\downarrow0}\frac{\D(s)}s=|w_b|\Lambda,\qquad
+ \Lambda=\max_{q\in\mathcal Q_b}(-q'(b)).
+\]
+Take a dual maximizer $q_s$ at $b-s$. On $[l,(l+b)/2]$ these polynomials are bounded by one in absolute value for small $s$. Interpolation at fixed points bounds all coefficients uniformly. This also gives compactness of $\mathcal Q_b$. Every subsequential limit as $s\downarrow0$ belongs to $\mathcal Q_b$ by continuity and Lemma~\ref{bound}. Evaluating $q_s$ on $\mu_*$, all contributions other than at $b$ are bounded by the corresponding absolute weights. Consequently
+\[
+ \D(s)\le |w_b|(-1-q_s(b))
+ \le |w_b|(-s q_s'(b)+O(s^2)).
+\]
+This gives the upper limit. If $\Lambda>0$, take a maximizing $q$ in its definition. For any $0<\epsilon<\Lambda$ and $u$ sufficiently close to $b$ on the left,
+$1+q(u)\ge(\Lambda-\epsilon)(b-u)$. Integrating over a fixed such neighborhood, weak convergence as in Lemma~\ref{bound} gives a lower limit at least $|w_b|(\Lambda-\epsilon)$. Let $\epsilon$ decrease to zero. If $\Lambda=0$, nonnegativity suffices.
+\newpage
+\head{Two examples}
+\subsection*{Mirrored measures in degree two}
+In the example of Section~1, $p(u)=1-8u(1-u)$ and $b=1/2$. For $e=0$ the two signs are $+,+$ and for $e=1$ they are $+,-$. Write $t=1/2-s$ with $0<s<1/8$. For $e=0$ take
+\[
+ N=(1-4s)^{-1},\quad N(\delta_s-\delta_t),\quad q(u)=1-2(u-s)^2/(t-s)^2 .
+\]
+For $e=1$ take $N=1/(4t(1-t))$, $w=1/2+Nt$ and
+\[
+ (N-w)\delta_0+w\delta_1-N\delta_t,\qquad q(u)=1-2u(1-u)/(t(1-t)).
+\]
+In each case substitution gives the three moments and $q$ is dual feasible with equality on the signed atoms. Hence $V_t=2N$. For $e=0$ this gives $\D(s)\sim8s$, whereas for $e=1$ it gives $\D(s)\sim8s^2$. The same unrestricted certificate has zero slope at $b$ in both examples. This explains why Section~5 maximizes over the larger set $\mathcal Q_b$. In the second case the new positive mass at zero permits a first-order cancellation.
+
+\subsection*{An exact coefficient at a quartic contact}
+Take $d=6$, $R=\sqrt6/2$, $I=[-6/5,R]$ and the moments of
+\[
+ \mu_*=-\delta_{-1}+\delta_0-\delta_1+\delta_R,\qquad
+ p(u)=1-6u^4+4u^6=T_3(u^2-1/2),
+\]
+where $T_3(v)=4v^3-3v$. The four atoms are exactly the contacts. Thus $V=4$, $b=1$. Here $G=(u+1)^2u^2(u-1)(u-R)$, $G'(1)=4(1-R)<0$ and $G''(0)=2R>0$. Consequently $M=6,L=1$. Any dual optimum for $V_1$ differs from $p$ by $cG$, by interpolation at the four atoms and stationarity at $-1,0$. The derivative at $1$ must be nonpositive and the second derivative at $0$ nonpositive. These force $c=0$.
+\begin{theorem}
+In this coordinate,
+\[
+ V_{1-s}=4+(1360-544\sqrt6)s^2+o(s^2).
+\]
+\end{theorem}
+\begin{proof}
+We give matching bounds. Keep the last atom at $R$, move the negative atoms to $-1+A$ and $1-s$, and replace the atom at zero by two equal halves centered at $B$ with offsets $\pm\sqrt{z}$. Allow the four signed weights (the central one combined) to vary. The seven moment equations extend polynomially to real $z$ by symmetric expansion. Their Jacobian in the four weights and $(A,B,z)$ at zero displacement has columns
+\[
+ f(-1), f(0), f(1), f(R), -f'(-1), f'(0), \tfrac12 f''(0).
+\]
+It is invertible: a polynomial in the left kernel has at least seven zeros counting multiplicities. The implicit function theorem gives analytic parameters. For any polynomial $F$ vanishing at the four sites with $F'(0)=0$, differentiation gives
+\[
+ -A'(0)F'(-1)+F'(1)+\tfrac12 z'(0)F''(0)=0.
+\]
+Testing this identity on $(u+1)u^3(u-1)(u-R)$ and $G$, respectively, yields
+\[
+ A'(0)=a=5-2\sqrt6,\qquad z'(0)=2\lambda,\qquad
+ \lambda=2(R-1)/R>0.
+\]
+\newpage
+Thus the split is real for small positive $s$, and the weights retain their signs. Using the original certificate $p$, the excess is the sum of its slacks at the moved atoms times their absolute weights. The quadratic minima at $\pm1$ contribute $24(a^2+1)s^2+o(s^2)$ together. Since $B=O(s)$, the central quartic slack contributes $6(2\lambda)^2s^2+o(s^2)$. This gives the upper coefficient
+\[
+ K=24(1+a^2+\lambda^2)=1360-544\sqrt6.
+\]
+
+For the lower bound choose the unique degree-at-most-six polynomial $H$ vanishing at the four sites with
+\[
+ H'(0)=0,\quad H'(-1)=-48a,\quad H''(0)=48\lambda.
+\]
+The same interpolation argument gives uniqueness. Pairing $H$ with the differentiated moments gives $D=H'(1)=-48(a^2+\lambda^2)$. Let $J$ be the cubic interpolant with values
+\[
+ (J(-1),J(0),J(1),J(R))=(24a^2,-24\lambda^2,D-24,0).
+\]
+Then $P_s=p+sH+s^2J$ satisfies $\ell_x(P_s)=4+Ks^2$. In the following table the last column gives the slack divided by $s^2$ in the limit, uniformly for bounded $y$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Location & Slack & Limit\\
+\midrule
+$-1+sy$ & $1+P_s$ & $24(y-a)^2$\\
+$\sqrt{s}\,y$ & $1-P_s$ & $6(y^2-2\lambda)^2$\\
+$1-sy$, $y\ge1$ & $1+P_s$ & $(y-1)(24(y+1)-D)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All limits are nonnegative. To see uniform control, suppose a violation of size at least $\epsilon s^2$ persists along a sequence $s\downarrow0$. Its locations must approach a contact along a subsequence. Near $R$, $P_s(R)=1$ and the derivative remains positive. Near $\pm1$, at distance $w$, the relevant slack is bounded below by $cw^2-Csw-Cs^2$, so a violation requires $w=O(s)$. Near zero the lower bound is $cw^4-Csw^2-Cs^2$, forcing $w=O(\sqrt s)$. The table excludes every remaining case. Thus the maximum positive violation $\rho_s$ is $o(s^2)$. Dividing $P_s$ by $1+\rho_s$ gives a feasible dual polynomial with the required lower coefficient.
+\end{proof}
+
+The shift at relative budget $\eta$ is therefore asymptotic to
+$0.38154059774671\ldots\sqrt{\eta}$. Rescaling the interval changes this coefficient. In particular, the value here does not describe a unit-interval experiment.
+\subsection*{Finite displacements}
+As a separate check, the following bounds use feasible measures and polynomials at fixed cuts. They require no estimate of the asymptotic remainder.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$s$ & Lower bound on $\D(s)/s^2$ & Upper bound on $\D(s)/s^2$\\
+\midrule
+$10^{-4}$ & 27.431985 & 27.471986\\
+$10^{-5}$ & 27.473020 & 27.477021\\
+$10^{-6}$ & 27.477123 & 27.477524\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendix A gives rational certificates for the table. Numerical proposals are used only to select nodes. Lagrange interpolation supplies exact weights in $\mathbb Q(\sqrt6)$, with the negative support checked before bounding total variation. Rational Bernstein subdivision checks both dual inequalities on closed intervals, extending the upper constraint slightly past $R$. The bounds are rounded outwards.
+\newpage
+\head{Relation to earlier work and scope}
+Dual interpolation and a rank test for uniqueness are central to generalized minimal extrapolation \cite[Lemma 1.1]{dc}. Our proof uses that mechanism on the full contact set. Quadratic isolation appears in noisy spike localization \cite[Definition 2.2]{az}. Extended signed support and nondegenerate certificates are used by Duval and Peyr\'e \cite[Section 3]{dp} for sparse deconvolution. Here the observed moments are exact throughout, and only one sign is subject to a moving endpoint. The certificate used for the test need not be selected by a minimum-norm rule.
+
+The interpolation step is related to sign variation in polynomial evaluation spaces and total positivity \cite{karp}. The problem-specific step is the choice of columns, especially the inward endpoint motions and the second derivative supplied by a symmetric split. They allow the two sides of a sign alternative to yield bounds on a variation cost.
+
+For general perturbation methods based on matching upper and lower bounds, see Bonnans and Shapiro \cite{bs}. A direct semi-infinite formulation has slacks $1-q(u)$ for $u\in I$ and $1+q(l+(b-s-l)y)$ for $0\le y\le1$. Bonnans and Cominetti \cite[Theorem 6.1]{bc} establish second-order sensitivity under hypotheses including a quadratic growth condition on the constraint slack. The example of Section~6 has a unique dual optimum at the base cut, yet its upper slack divided by the squared distance to the nearest upper contact tends to zero at the origin. Thus that condition fails in this formulation. This comparison concerns the stated sufficient conditions. Other formulations or results may apply.
+
+The classification uses the full polynomial space twice: for a low-degree auxiliary polynomial at flat contacts and for the factorization of the annihilator of free motions. Sparse observations need not allow these steps. For example, for an integer $k\ge2$, observe only mass zero and the moment $\int v^{2k}\,\dd\mu=1$ on $[-1,1]$. Requiring the negative part to lie in $[-1,-s]$ for $0<s<1$ gives minimum variation $2/(1-s^{2k})$, since the signed difference of the endpoint moments is at most $1-s^{2k}$ per unit of negative mass and equality holds at $-1,-s$.
+
+\paragraph{Reproducibility.} Appendix A supplies the data and verification procedure for the finite bounds. The proofs do not depend on numerical optimization.
+\paragraph{AI assistance.} OpenAI tools were used extensively for mathematical development, drafting and computational checks.
+\begin{thebibliography}{9}\small
+\bibitem{az} J.-M. Aza\"is, Y. de Castro and F. Gamboa. Spike detection from inaccurate samplings. \href{https://arxiv.org/abs/1301.5873}{arXiv:1301.5873}.
+\bibitem{bc} J. F. Bonnans and R. Cominetti. Perturbed optimization in Banach spaces III: Semi-infinite optimization. \emph{SIAM J. Control Optim.} 34 (1996). \href{https://doi.org/10.1137/S0363012994276883}{doi:10.1137/S0363012994276883}.
+\bibitem{bs} J. F. Bonnans and A. Shapiro. Optimization problems with perturbations: A guided tour. \emph{SIAM Review} 40 (1998), 228--264.
+\bibitem{coste} M. Coste. \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{An Introduction to Semialgebraic Geometry}, Theorem 2.6.
+\bibitem{dc} Y. de Castro and F. Gamboa. Exact reconstruction using Beurling minimal extrapolation. \href{https://arxiv.org/abs/1103.4951}{arXiv:1103.4951}.
+\bibitem{dp} V. Duval and G. Peyr\'e. Exact support recovery for sparse spikes deconvolution. \href{https://arxiv.org/abs/1306.6909}{arXiv:1306.6909}.
+\bibitem{karp} S. N. Karp. Sign variation, the Grassmannian, and total positivity. \href{https://arxiv.org/abs/1503.05622}{arXiv:1503.05622}.
+\end{thebibliography}
+\newpage
+\appendix
+\head{Rational certificates for the finite bounds}
+This appendix specifies the finite checks in Section~6 without requiring a particular solver. Write $Q=10^{27}$, $s=10^{-k}$, $t=1-s$ and
+\[
+ R_-=\frac{1224744871391589049098642037}{Q},\qquad
+ R_+=R_-+\frac{1}{2Q}.
+\]
+Squaring gives $R_-<R=\sqrt6/2<R_+$. For each row divide all three signed integers by $Q$ to obtain the rational nodes $A,B,C$. Here these letters denote absolute positions.
+\begin{center}\scriptsize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $QA$ & $QB$ & $QC$\\
+\midrule
+4 & $-999989899916186670490747117$ & $-8507359561305377000314063$ & $8627223492714224493166672$\\
+5 & $-999998989814532290774010827$ & $-2703270159122518524602142$ & $2715256552263403273887403$\\
+6 & $-999999898979682332955098814$ & $-856146493269989716083147$ & $857345132584078191011673$\\
+\bottomrule
+\end{tabular}\end{center}
+\subsection*{Upper bound}
+Use the ordered list $z=(A,B,C,t,R_-,-1/2,1/2)$ and define
+\[
+ L_i(u)=\prod_{j\ne i}\frac{u-z_j}{z_i-z_j},\qquad
+ \ell_x(F)=-F(-1)+F(0)-F(1)+F(R).
+\]
+Interpolation gives the exact weights $w_i=\ell_x(L_i)$ on these nodes for all seven moments. For a rational polynomial $F$, reduce $\ell_x(F)$ to $a+bR$ using $R^2=3/2$ and let $J(F)$ be the closed interval with endpoints $a+bR_\pm$. The only node above $t$ is $R_-$. In all three rows $\min J(L_5)>0$ with indices starting at one. An upper bound on the tabulated quantity is
+\[
+ \left(\sum_{i=1}^{7}\max_{v\in J(L_i)}|v|-4\right)/s^2 .
+\]
+\subsection*{Lower bound}
+Let $P$ have degree at most six with values $(-1,1,1,-1,1)$ on the first five nodes and with $P'(A)=P'(B)=0$. These seven conditions are independent by root counting. Put $M=1+s^2\,10^{2-k}$. Check $M-P\ge0$ on $[-6/5,R_+]$ and $M+P\ge0$ on $[-6/5,t]$ by the following rational procedure.
+
+For each test polynomial $F$ and interval $[a,b]$, write $F(a+(b-a)y)=\sum_{j=0}^6 c_jy^j$. Accept the interval if all seven numbers
+\[
+ \sum_{j=0}^i c_j\binom{i}{j}/\binom6j,\qquad i=0,\ldots,6,
+\]
+are nonnegative. These are Bernstein coefficients on the interval. Otherwise bisect and check both halves. All six tests terminate within 110 levels. Thus $P/M$ is feasible and $(\min J(P)/M-4)/s^2$ is a lower bound. Rounding down for the lower bound and up for the upper bound to six decimal places gives the table.
+\end{document}
